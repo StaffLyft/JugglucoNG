@@ -3448,6 +3448,44 @@ Al pulsar OK se generará una conexión en este teléfono y se mostrará un cód
          <item quantity="other">Incluyó %d entradas planificadas del diario</item>
      </plurals>
      <string name="ican_calibration_marker">Calibración (F6)</string>
+    <string name="clarity_title">Dexcom Clarity</string>
+    <string name="clarity_desc">Subir lecturas para los informes de Clarity</string>
+    <string name="clarity_send_enabled">Enviar a Clarity</string>
+    <string name="clarity_send_enabled_desc">Subir la glucosa del sensor a tu cuenta de Clarity</string>
+    <string name="clarity_account">Cuenta de Dexcom</string>
+    <string name="clarity_not_signed_in">Sin sesión iniciada</string>
+    <string name="clarity_sign_in_desc">Inicia sesión para vincular este teléfono con Clarity</string>
+    <string name="clarity_signed_in_desc">Sesión iniciada en Dexcom</string>
+    <string name="clarity_sign_in">Iniciar sesión en Dexcom</string>
+    <string name="clarity_sign_in_other">Iniciar sesión con otra cuenta</string>
+    <string name="clarity_turn_off_to_change_account">Desactiva Enviar a Clarity para cambiar de cuenta.</string>
+    <string name="clarity_upload_section">Subida</string>
+    <string name="clarity_start_date">Fecha de inicio</string>
+    <string name="clarity_change_start_title">¿Cambiar la fecha de inicio?</string>
+    <string name="clarity_change_start_message">¿Enviar desde %1$s? Una fecha anterior también envía lecturas antiguas que Clarity aún no ha confirmado; una fecha posterior omite las lecturas antiguas no enviadas. No se elimina nada de lo que ya está en Clarity.</string>
+    <string name="clarity_use_history">Usar el historial de Libre 3</string>
+    <string name="clarity_use_history_desc">Con Libre 3, enviar las lecturas del historial en lugar de las de tiempo real</string>
+    <string name="clarity_never">Nunca</string>
+    <string name="clarity_last_ack">Última subida confirmada: %1$s</string>
+    <string name="clarity_ack_count">Lecturas confirmadas: %1$d</string>
+    <string name="clarity_ack_latest">Última lectura confirmada: %1$s</string>
+    <string name="clarity_pending_glucose">Lecturas pendientes de envío: %1$d (%2$s – %3$s)</string>
+    <string name="clarity_save_settings_error">No se pudieron guardar los ajustes de Clarity</string>
+    <string name="clarity_provider_missing">Esta compilación no incluye la biblioteca del proveedor de Clarity (liblibre_receiver_skb.so), así que el inicio de sesión y las subidas no pueden funcionar.</string>
+    <string name="clarity_warning">Interfaz no oficial: las subidas usan el mismo servicio que la app G7 de Dexcom, y Dexcom puede cambiarlo o bloquearlo en cualquier momento. Esta no es una función de dispositivo médico.</string>
+    <string name="clarity_login_instructions">Inicia sesión en la página de Dexcom con tu cuenta de Dexcom. Tu contraseña solo se envía a Dexcom.</string>
+    <string name="clarity_login_country">Código de país (2 letras)</string>
+    <string name="clarity_login_finish_pending">Completar el inicio de sesión pendiente</string>
+    <string name="clarity_login_tls_error">No se pudo verificar la conexión segura de Dexcom.</string>
+    <string name="clarity_login_load_error">No se pudo cargar la página de inicio de sesión de Dexcom.</string>
+    <string name="clarity_login_http_error">La página de inicio de sesión de Dexcom devolvió HTTP %1$d.</string>
+    <string name="clarity_login_destination_error">La página de inicio de sesión intentó abrir una dirección no admitida.</string>
+    <string name="clarity_login_start_error">No se pudo comenzar el inicio de sesión en Dexcom.</string>
+    <string name="clarity_login_in_progress">Todavía se está completando un inicio de sesión. Espera un momento y toca Completar el inicio de sesión pendiente.</string>
+    <string name="clarity_login_completing">Completando el inicio de sesión en Dexcom…</string>
+    <string name="clarity_login_complete_error">No se pudo completar el inicio de sesión en Dexcom.</string>
+    <string name="clarity_login_retry_error">%1$s\nSi Dexcom aceptó tu inicio de sesión, toca Completar el inicio de sesión pendiente; si no, inicia sesión de nuevo.</string>
+    <string name="clarity_login_success">Sesión iniciada en Dexcom</string>
 
      <!-- Spoken glucose trend; no arrow symbols for the TTS engine. -->
      <string name="tts_trend_stable">estable</string>
