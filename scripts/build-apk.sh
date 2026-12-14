@@ -86,6 +86,23 @@ if [ "$(git submodule status Common/src/main/cpp/libjuice | cut -c1)" != " " ]; 
     git submodule update --init Common/src/main/cpp/libjuice
 fi
 
+# Copies of libraries upstream has since retired would fail check-inputs and the restore after it.
+python3 - <<'PY'
+import json
+import sys
+from pathlib import Path
+
+jni_libs = Path('Common/src/main/jniLibs')
+retired = Path('.local/retired-build-inputs')
+for path in json.loads(Path('scripts/dist/build-inputs.json').read_text()).get('removedFiles', []):
+    stale = Path(path)
+    if stale.is_file():
+        target = retired / stale.relative_to(jni_libs)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        stale.replace(target)
+        print(f'Moved retired vendor input {stale} to {target}', file=sys.stderr)
+PY
+
 if ! python3 scripts/dist/dist.py check-inputs >/dev/null 2>&1; then
     echo "Restoring vendor sensor libraries from the pinned release APK" >&2
     python3 scripts/dist/dist.py restore
