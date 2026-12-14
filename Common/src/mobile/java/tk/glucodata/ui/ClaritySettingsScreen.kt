@@ -11,11 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AccountCircle
-import androidx.compose.material.icons.filled.CloudUpload
-import androidx.compose.material.icons.filled.Event
-import androidx.compose.material.icons.filled.History
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -59,6 +54,7 @@ import tk.glucodata.ui.components.MasterSwitchCard
 import tk.glucodata.ui.components.SectionLabel
 import tk.glucodata.ui.components.SettingsItem
 import tk.glucodata.ui.components.SettingsSwitchItem
+import tk.glucodata.ui.symbols.Symbols
 
 private const val CLARITY_PROVIDER_LIBRARY = "liblibre_receiver_skb.so"
 private const val EARLIEST_START_SECONDS = 1598911200L
@@ -125,7 +121,7 @@ fun ClaritySettingsScreen(navController: NavController) {
                 onCheckedChange = { enabled ->
                     current?.let { model.configure(enabled, it.libre3History, it.since) }
                 },
-                icon = Icons.Default.CloudUpload,
+                icon = Symbols.CloudUploadFilled,
                 enabled = signedIn || uploading,
             )
 
@@ -148,7 +144,7 @@ fun ClaritySettingsScreen(navController: NavController) {
                 subtitle = stringResource(
                     if (signedIn) R.string.clarity_signed_in_desc else R.string.clarity_sign_in_desc
                 ),
-                icon = Icons.Default.AccountCircle,
+                icon = Symbols.AccountCircleFilled,
                 iconTint = MaterialTheme.colorScheme.tertiary,
             )
 
@@ -185,13 +181,14 @@ fun ClaritySettingsScreen(navController: NavController) {
                 val since = current?.since ?: 0L
                 SettingsItem(
                     title = stringResource(R.string.clarity_start_date),
+                    searchAnchor = SettingsSearchAnchors.forRow(R.string.clarity_start_date),
                     subtitle = if (since > 0L) {
                         DateFormat.getDateInstance(DateFormat.MEDIUM, Locale.getDefault())
                             .format(Date(since * 1000L))
                     } else {
                         null
                     },
-                    icon = Icons.Default.Event,
+                    icon = Symbols.EventFilled,
                     iconTint = MaterialTheme.colorScheme.tertiary,
                     position = CardPosition.TOP,
                     onClick = if (available) {
@@ -202,12 +199,13 @@ fun ClaritySettingsScreen(navController: NavController) {
                 )
                 SettingsSwitchItem(
                     title = stringResource(R.string.clarity_use_history),
+                    searchAnchor = SettingsSearchAnchors.forRow(R.string.clarity_use_history),
                     subtitle = stringResource(R.string.clarity_use_history_desc),
                     checked = current?.libre3History == true,
                     onCheckedChange = { history ->
                         current?.let { model.configure(it.enabled, history, it.since) }
                     },
-                    icon = Icons.Default.History,
+                    icon = Symbols.HistoryFilled,
                     iconTint = MaterialTheme.colorScheme.tertiary,
                     position = CardPosition.BOTTOM,
                     enabled = available,
